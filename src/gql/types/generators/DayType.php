@@ -14,6 +14,7 @@ use craft\gql\base\SingleGeneratorInterface;
 use craft\gql\GqlEntityRegistry;
 use craft\storehours\Field;
 use craft\storehours\gql\types\Day;
+use GraphQL\Type\Definition\Type;
 
 /**
  * Class DayType
@@ -53,7 +54,13 @@ class DayType implements GeneratorInterface, SingleGeneratorInterface
             'name' => $typeName,
             'fields' => function() use ($context, $typeName) {
                 /** @var Field $context */
-                $contentFields = Day::prepareFieldDefinition($context->slots);
+                $contentFields = array_replace([
+                    'dayIndex' => [
+                        'name' => 'dayIndex',
+                        'type' => Type::nonNull(Type::int()),
+                        'description' => 'The day of the week, from 0 (Sunday) to 6 (Saturday).',
+                    ],
+                ], Day::prepareFieldDefinition($context->slots));
                 return Craft::$app->getGql()->prepareFieldDefinitions($contentFields, $typeName);
             },
         ]));
