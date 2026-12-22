@@ -1,6 +1,7 @@
 # Release Notes for Store Hours
 
 ## Unreleased
+- Store Hours days’ JSON and GraphQL representations now include a `dayIndex` value, from `0` (Sunday) to `6` (Saturday). ([#58](https://github.com/craftcms/store-hours/issues/58))
 - Added translations for all languages Craft supports. ([#65](https://github.com/craftcms/store-hours/pull/65))
 - New Store Hours fields’ default “Opening Time” and “Closing Time” time slot names are now translated. ([#65](https://github.com/craftcms/store-hours/pull/65))
 

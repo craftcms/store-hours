@@ -24,6 +24,10 @@ class Day extends ObjectType
      */
     protected function resolve(mixed $source, array $arguments, mixed $context, ResolveInfo $resolveInfo): mixed
     {
+        if ($resolveInfo->fieldName === 'dayIndex' && !$source->offsetExists('dayIndex')) {
+            return $source->dayIndex;
+        }
+
         return $source[$resolveInfo->fieldName];
     }
 

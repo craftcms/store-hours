@@ -8,12 +8,13 @@
 namespace craft\storehours\data;
 
 use Craft;
+use JsonSerializable;
 use yii\base\UnknownPropertyException;
 
 /**
  * Class FieldData
  */
-class DayData extends \ArrayObject
+class DayData extends \ArrayObject implements JsonSerializable
 {
     /**
      * @var int The day index (0-6)
@@ -45,6 +46,15 @@ class DayData extends \ArrayObject
         }
 
         throw new UnknownPropertyException('Undefined property: ' . $name);
+    }
+
+    /**
+     * @inheritdoc
+     * @since 4.4.0
+     */
+    public function jsonSerialize(): array
+    {
+        return array_replace(['dayIndex' => $this->dayIndex], (array)$this);
     }
 
     /**
